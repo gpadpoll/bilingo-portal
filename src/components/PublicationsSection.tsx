@@ -1,8 +1,47 @@
 import { motion } from "framer-motion";
 import { FileText, ExternalLink, Award } from "lucide-react";
 import { useLanguage } from "@/contexts/LanguageContext";
+import ModelsList from "@/components/ModelsList";
 
-const publications = [
+interface Publication {
+  authors: string;
+  year: string;
+  title: string;
+  venue: string;
+  pages?: string;
+  location?: string;
+  publisher: string;
+  doi?: string;
+}
+
+const publications: Publication[] = [
+  {
+    authors: "Gustavo Polleti, Fabrício Ferraz Gerardi, and Fabio Cozman",
+    year: "2026",
+    title: "Automatic Speech Recognition and Generation for Brazilian Indigenous Languages: Bororo, Paresi, Enawene Nawe and Xavante",
+    venue: "Intelligent Systems (Lecture Notes in Computer Science)",
+    pages: "335–349",
+    publisher: "Springer Nature Switzerland",
+    doi: "https://link.springer.com/chapter/10.1007/978-3-032-39904-5_23",
+  },
+  {
+    authors: "Gustavo Polleti, Fabricio Gerardi, Carolina Aragon, Fernando Bororo, Mariel Kujiboekureu, Wayali Salomã, and Fabio Cozman",
+    year: "2026",
+    title: "Brazilian Indigenous Languages Revitalization at Scale: Reducing Cost and Development Time for Low-Resource Language Courses",
+    venue: "Proceedings of the Thirty-Fifth International Joint Conference on Artificial Intelligence (IJCAI-26), AI and Social Good",
+    pages: "7408–7417",
+    publisher: "International Joint Conferences on Artificial Intelligence Organization",
+    doi: "https://ijcai.org/proceedings/2026/824",
+  },
+  {
+    authors: "Gustavo Polleti, Fabio Cozman, and Fabrício Gerardi",
+    year: "2025",
+    title: "A Simple Audio and Text Collection-Annotation Tool Targeted to Brazilian Indigenous Language Native Speakers",
+    venue: "Proceedings of the Third Workshop on Resources and Representations for Under-Resourced Languages and Domains (RESOURCEFUL-2025)",
+    location: "Tallinn, Estonia",
+    publisher: "University of Tartu Library",
+    doi: "https://aclanthology.org/2025.resourceful-1.19/"
+  },
   {
     authors: "Gustavo Polleti",
     year: "2024",
@@ -21,15 +60,6 @@ const publications = [
     location: "Belém/PA, Brasil",
     publisher: "SBC, Porto Alegre, Brasil",
     doi: "https://doi.org/10.5753/stil.2024.245403",
-  },
-  {
-    authors: "Gustavo Polleti, Fabio Cozman, and Fabrício Gerardi",
-    year: "2025",
-    title: "A Simple Audio and Text Collection-Annotation Tool Targeted to Brazilian Indigenous Language Native Speakers",
-    venue: "Proceedings of the Third Workshop on Resources and Representations for Under-Resourced Languages and Domains (RESOURCEFUL-2025)",
-    location: "Tallinn, Estonia",
-    publisher: "University of Tartu Library",
-    doi: "https://aclanthology.org/2025.resourceful-1.19/"
   },
 ];
 
@@ -86,7 +116,7 @@ const PublicationsSection = () => {
                   </p>
                   <p className="text-sm text-muted-foreground">
                     <span className="font-medium text-foreground">{pub.venue}</span>
-                    {pub.pages && `, pp. ${pub.pages}`}. {pub.location}. {pub.publisher}.
+                    {pub.pages && `, pp. ${pub.pages}`}. {pub.location && `${pub.location}. `}{pub.publisher}.
                   </p>
                   {pub.doi && (
                     <a 
@@ -104,6 +134,8 @@ const PublicationsSection = () => {
             </motion.article>
           ))}
         </div>
+
+        <ModelsList />
       </div>
     </section>
   );

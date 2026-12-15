@@ -43,6 +43,14 @@ interface Translations {
     title: string;
     subtitle: string;
   };
+  models: {
+    title: string;
+    description: string;
+    asr: string;
+    tts: string;
+    note: string;
+    viewAll: string;
+  };
   media: {
     badge: string;
     title: string;
@@ -121,6 +129,14 @@ const translations: Record<Language, Translations> = {
       title: "Pesquisa e Inovação",
       subtitle: "Nosso trabalho é fundamentado em pesquisa científica rigorosa e publicações em conferências internacionais",
     },
+    models: {
+      title: "Modelos de fala disponíveis",
+      description: "Publicamos no Hugging Face modelos de reconhecimento de fala (ASR) e síntese de fala (TTS) para quatro línguas indígenas brasileiras.",
+      asr: "Reconhecimento de fala (ASR)",
+      tts: "Síntese de fala (TTS)",
+      note: "Modelos de pesquisa em estágio inicial, com qualidade que varia entre as línguas. Licença CC BY-NC 4.0: somente uso não comercial.",
+      viewAll: "Ver todos no Hugging Face",
+    },
     media: {
       badge: "Na Mídia",
       title: "Cobertura na Mídia",
@@ -139,7 +155,7 @@ const translations: Record<Language, Translations> = {
       tagline: "Aprenda sua língua ancestral. Pratique em casa com sua família.",
       contact: "Entre em contato",
       madeWith: "Feito com",
-      updated: "Atualizado em Novembro de 2025, São Paulo, Brasil",
+      updated: "Atualizado em Dezembro de 2026, São Paulo, Brasil",
     },
   },
   en: {
@@ -197,6 +213,14 @@ const translations: Record<Language, Translations> = {
       title: "Research & Innovation",
       subtitle: "Our work is grounded in rigorous scientific research and publications at international conferences",
     },
+    models: {
+      title: "Openly available speech models",
+      description: "We publish automatic speech recognition (ASR) and text-to-speech (TTS) models for four Brazilian Indigenous languages on Hugging Face.",
+      asr: "Speech recognition (ASR)",
+      tts: "Text-to-speech (TTS)",
+      note: "Early-stage research models whose quality varies by language. Licensed CC BY-NC 4.0: non-commercial use only.",
+      viewAll: "See all on Hugging Face",
+    },
     media: {
       badge: "In the Media",
       title: "Media Coverage",
@@ -215,7 +239,7 @@ const translations: Record<Language, Translations> = {
       tagline: "Learn your ancestral language. Practice at home with your family.",
       contact: "Get in touch",
       madeWith: "Made with",
-      updated: "Updated November 2025, São Paulo, Brazil",
+      updated: "Updated December 2026, São Paulo, Brazil",
     },
   },
 };
